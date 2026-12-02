@@ -1,0 +1,10 @@
+# Netlify publica la carpeta "sitio" tal cual (no hay paso de compilación).
+[build]
+  publish = "sitio"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
