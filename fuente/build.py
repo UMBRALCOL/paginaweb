@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Genera grupoumbral.co (ES + EN) a partir de un solo contenido bilingüe."""
 import json, os, re, sys, shutil, html as H
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import brief as BR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = json.load(open(os.path.join(HERE, "assets.json")))
@@ -24,10 +26,10 @@ P = {  # foto por tema (ya usadas en el sitio)
 }
 
 # ---------- rutas por idioma ----------
-PAGES = ["home","ing","marca","des","maq","pol"]
+PAGES = ["home","ing","marca","des","maq","brief","pol"]
 ROUTE = {
- "es":{"home":"/","ing":"/ingredientes/","marca":"/marca-propia/","des":"/desarrollo/","maq":"/maquiladores/","pol":"/politica-de-datos/"},
- "en":{"home":"/en/","ing":"/en/ingredients/","marca":"/en/private-label/","des":"/en/development/","maq":"/en/manufacturers/","pol":"/en/privacy-policy/"},
+ "es":{"home":"/","ing":"/ingredientes/","marca":"/marca-propia/","des":"/desarrollo/","maq":"/maquiladores/","brief":"/brief/","pol":"/politica-de-datos/"},
+ "en":{"home":"/en/","ing":"/en/ingredients/","marca":"/en/private-label/","des":"/en/development/","maq":"/en/manufacturers/","brief":"/en/brief/","pol":"/en/privacy-policy/"},
 }
 def R(k): return ROUTE[L][k]
 def other(k): return ROUTE["en" if L=="es" else "es"][k]
@@ -39,6 +41,8 @@ def WA(): return T(WA_ES, WA_EN)
 LOGO = '<svg viewBox="0 0 718.31 112.5" role="img" aria-label="Umbral"><rect width="24.75" height="87.5" fill="#0B2152"/><rect x="75.25" width="24.75" height="87.5" fill="#0B2152"/><rect y="87.5" width="100" height="25" fill="#15784A"/><use href="#wm" fill="#0B2152" transform="translate(199.13 101.812) scale(.132588)"/></svg>'
 
 NEWCSS = r"""
+nav a{white-space:nowrap}
+@media (max-width:1120px) and (min-width:821px){nav ul{gap:18px}nav a{font-size:14.5px}}
 /* ===== v2: multipágina ===== */
 nav ul{gap:22px}
 nav a[aria-current="page"]:not(.btn){color:var(--green);box-shadow:inset 0 -2px 0 var(--green)}
@@ -210,7 +214,7 @@ section.tight{padding:clamp(56px,7vw,88px) 0}
 
 def nav(cur):
     items = [("ing",T("Ingredientes","Ingredients")),("marca",T("Marca propia","Private label")),
-             ("des",T("Desarrollo","Development")),("maq",T("Maquiladores","Manufacturers"))]
+             ("des",T("Desarrollo","Development")),("maq",T("Maquiladores","Manufacturers")),("brief","Brief")]
     lis = "".join('<li><a href="{}"{}>{}</a></li>'.format(R(k),' aria-current="page"' if k==cur else "",t) for k,t in items)
     lang = ('<li class="lang" aria-label="Idioma"><b>ES</b><a href="{}" hreflang="en" lang="en">EN</a></li>'.format(other(cur)) if L=="es"
             else '<li class="lang" aria-label="Language"><a href="{}" hreflang="es" lang="es">ES</a><b>EN</b></li>'.format(other(cur)))
@@ -232,7 +236,8 @@ def contact():
       <h2>{h}</h2>
       <p class="lead">{p}</p>
       <div class="btns">
-        <a class="btn" href="{wa}" target="_blank" rel="noopener"><svg><use href="#wa-ic"/></svg>WhatsApp</a>
+        <a class="btn" href="{bf}">{bft}</a>
+        <a class="btn line" href="{wa}" target="_blank" rel="noopener"><svg><use href="#wa-ic"/></svg>WhatsApp</a>
         <a class="btn line" href="mailto:ventas@grupoumbral.co?subject={subj}">ventas@grupoumbral.co</a>
       </div>
       <ul class="cinfo"><li><span>{c}</span><a href="mailto:ventas@grupoumbral.co">ventas@grupoumbral.co</a></li><li><span>WhatsApp</span><a href="https://wa.me/573006133231" target="_blank" rel="noopener">+57 300 613 3231</a></li><li><span>{city}</span><a href="https://maps.google.com/?q=Medell%C3%ADn" target="_blank" rel="noopener">Medellín, Colombia</a></li></ul>
@@ -242,12 +247,12 @@ def contact():
   <div class="threshold" aria-hidden="true"></div>
 </section>'''.format(h=T("¿Qué producto quiere lanzar?","What product do you want to launch?"),
         p=T("30 minutos para saber si hay camino. Usted nos cuenta, nosotros proponemos con números.","30 minutes to know if there is a way. You tell us, we propose with numbers."),
-        wa=WA(),subj=T("Quiero%20hablar%20sobre%20un%20producto","I%27d%20like%20to%20talk%20about%20a%20product"),
+        bf=R("brief"),bft=T("Diligenciar el brief","Fill in the brief"),wa=WA(),subj=T("Quiero%20hablar%20sobre%20un%20producto","I%27d%20like%20to%20talk%20about%20a%20product"),
         c=T("Correo","Email"),city=T("Ciudad","City"),img=img(P["reunion"],800,800,T("Reunión de trabajo con un cliente","Working meeting with a client")))
 
 def footer(cur):
     links = [("ing",T("Ingredientes","Ingredients")),("marca",T("Marca propia","Private label")),("des",T("Desarrollo","Development")),
-             ("maq",T("Maquiladores","Manufacturers")),("pol",T("Política de datos","Privacy policy"))]
+             ("maq",T("Maquiladores","Manufacturers")),("brief",T("Brief de proyecto","Project brief")),("pol",T("Política de datos","Privacy policy"))]
     fl = "".join('<a href="{}">{}</a>'.format(R(k),t) for k,t in links)
     fl += '<a href="{}" hreflang="{l}" lang="{l}">{t}</a>'.format(other(cur),l="en" if L=="es" else "es",t="English" if L=="es" else "Español")
     return '''<footer>
@@ -491,7 +496,7 @@ def home():
 </section>
 '''.format(h1=T("De la idea al primer lote.","From idea to first batch."),
         hp=T("Ingredientes, productos listos para su marca y desarrollo de producto para la industria de alimentos.","Ingredients, ready-for-your-brand products and product development for the food industry."),
-        c1=btn("#contacto",T("Cuéntenos su producto","Tell us about your product")),c2=btn(R("ing"),T("Ver el portafolio","See the portfolio"),True),
+        c1=btn(R("brief"),T("Cuéntenos su producto","Tell us about your product")),c2=btn(R("ing"),T("Ver el portafolio","See the portfolio"),True),
         i1=img(P["snacks"],700,1000,lazy=False),i2=img(P["choco"],700,1000,lazy=False),ch1=T("En góndola","On the shelf"),ch2=T("Primer lote","First batch"),
         e1=T("Qué hacemos","What we do"),rt=T("Tres formas de llegar al mercado.","Three ways to reach the market."),
         rp=T("Compre el ingrediente, lance un producto que ya existe con su marca o desarrolle uno nuevo con nosotros.","Buy the ingredient, launch an existing product under your brand, or develop a new one with us."),
@@ -845,7 +850,7 @@ def desarrollo():
         T("Muchas empresas tienen un producto pendiente: bajar el azúcar, quitar un sello, sumar proteína o bajar el costo. Montar un área de I+D para un solo proyecto no tiene sentido. Para eso estamos.",
           "Many companies have a pending product: cutting sugar, removing a warning label, adding protein or lowering cost. Building an R&D team for a single project makes no sense. That's what we're here for."),
         P["pipeta"],T("Científica formulando con pipeta en laboratorio","Scientist formulating with a pipette in the lab"),
-        btn("#contacto",T("Cuéntenos su producto","Tell us about your product"))+btn("#empezar",T("Formas de empezar","Ways to start"),True))
+        btn(R("brief"),T("Cuéntenos su producto","Tell us about your product"))+btn("#empezar",T("Formas de empezar","Ways to start"),True))
     body += '''
 <section class="tight">
   <div class="wrap">
@@ -1007,7 +1012,16 @@ def politica():
     return page("pol", T("Política de tratamiento de datos","Personal data policy"),
         T("Política de tratamiento de datos personales de Grupo Umbral S.A.S. (Ley 1581 de 2012).","Personal data processing policy of Grupo Umbral S.A.S. (Colombian Law 1581 of 2012)."), body)
 
-BUILD = {"home":home,"ing":ingredientes,"marca":marca,"des":desarrollo,"maq":maquiladores,"pol":politica}
+def brief():
+    hero = phero(T("Brief de proyecto","Project brief"), T("Cuéntenos su producto.","Tell us about your product."),
+        T("Con esta información evaluamos su proyecto y le proponemos el camino: fórmula, ingredientes, maquila y costo. Mientras más complete, más precisa es la propuesta.",
+          "With this information we assess your project and propose the way forward: formula, ingredients, contract manufacturing and cost. The more you complete, the sharper the proposal."),
+        P["lab"], T("Laboratorio de desarrollo de alimentos","Food development lab"))
+    return page("brief", T("Brief de proyecto","Project brief"),
+        T("Diligencie el brief de su proyecto de alimentos: Umbral lo evalúa y le propone fórmula, ingredientes, maquila y costo.","Fill in your food project brief: Umbral assesses it and proposes formula, ingredients, contract manufacturing and cost."),
+        BR.body_html(L, R("pol"), hero))
+
+BUILD = {"brief":brief,"home":home,"ing":ingredientes,"marca":marca,"des":desarrollo,"maq":maquiladores,"pol":politica}
 
 if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)

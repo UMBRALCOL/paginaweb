@@ -395,6 +395,8 @@ nav .btn{padding:10px 18px;font-size:14px}
   .legal{text-align:left}
 }
 
+nav a{white-space:nowrap}
+@media (max-width:1120px) and (min-width:821px){nav ul{gap:18px}nav a{font-size:14.5px}}
 /* ===== v2: multipágina ===== */
 nav ul{gap:22px}
 nav a[aria-current="page"]:not(.btn){color:var(--green);box-shadow:inset 0 -2px 0 var(--green)}
@@ -572,7 +574,7 @@ section.tight{padding:clamp(56px,7vw,88px) 0}
     <a class="logo" href="/" aria-label="Umbral, inicio"><svg viewBox="0 0 718.31 112.5" role="img" aria-label="Umbral"><rect width="24.75" height="87.5" fill="#0B2152"/><rect x="75.25" width="24.75" height="87.5" fill="#0B2152"/><rect y="87.5" width="100" height="25" fill="#15784A"/><use href="#wm" fill="#0B2152" transform="translate(199.13 101.812) scale(.132588)"/></svg></a>
     <nav aria-label="Principal">
       <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
-      <ul id="menu"><li><a href="/ingredientes/">Ingredientes</a></li><li><a href="/marca-propia/">Marca propia</a></li><li><a href="/desarrollo/">Desarrollo</a></li><li><a href="/maquiladores/" aria-current="page">Maquiladores</a></li><li class="lang" aria-label="Idioma"><b>ES</b><a href="/en/manufacturers/" hreflang="en" lang="en">EN</a></li><li><a class="btn" href="#contacto">Hablemos</a></li></ul>
+      <ul id="menu"><li><a href="/ingredientes/">Ingredientes</a></li><li><a href="/marca-propia/">Marca propia</a></li><li><a href="/desarrollo/">Desarrollo</a></li><li><a href="/maquiladores/" aria-current="page">Maquiladores</a></li><li><a href="/brief/">Brief</a></li><li class="lang" aria-label="Idioma"><b>ES</b><a href="/en/manufacturers/" hreflang="en" lang="en">EN</a></li><li><a class="btn" href="#contacto">Hablemos</a></li></ul>
     </nav>
   </div>
 </header>
@@ -634,7 +636,8 @@ section.tight{padding:clamp(56px,7vw,88px) 0}
       <h2>¿Qué producto quiere lanzar?</h2>
       <p class="lead">30 minutos para saber si hay camino. Usted nos cuenta, nosotros proponemos con números.</p>
       <div class="btns">
-        <a class="btn" href="https://wa.me/573006133231?text=Hola%20Umbral%2C%20quiero%20hablar%20sobre%20un%20producto." target="_blank" rel="noopener"><svg><use href="#wa-ic"/></svg>WhatsApp</a>
+        <a class="btn" href="/brief/">Diligenciar el brief</a>
+        <a class="btn line" href="https://wa.me/573006133231?text=Hola%20Umbral%2C%20quiero%20hablar%20sobre%20un%20producto." target="_blank" rel="noopener"><svg><use href="#wa-ic"/></svg>WhatsApp</a>
         <a class="btn line" href="mailto:ventas@grupoumbral.co?subject=Quiero%20hablar%20sobre%20un%20producto">ventas@grupoumbral.co</a>
       </div>
       <ul class="cinfo"><li><span>Correo</span><a href="mailto:ventas@grupoumbral.co">ventas@grupoumbral.co</a></li><li><span>WhatsApp</span><a href="https://wa.me/573006133231" target="_blank" rel="noopener">+57 300 613 3231</a></li><li><span>Ciudad</span><a href="https://maps.google.com/?q=Medell%C3%ADn" target="_blank" rel="noopener">Medellín, Colombia</a></li></ul>
@@ -647,7 +650,7 @@ section.tight{padding:clamp(56px,7vw,88px) 0}
 <footer>
   <div class="wrap foot">
     <a class="logo" href="/" aria-label="Umbral"><svg viewBox="0 0 718.31 112.5" role="img" aria-label="Umbral"><rect width="24.75" height="87.5" fill="#0B2152"/><rect x="75.25" width="24.75" height="87.5" fill="#0B2152"/><rect y="87.5" width="100" height="25" fill="#15784A"/><use href="#wm" fill="#0B2152" transform="translate(199.13 101.812) scale(.132588)"/></svg></a>
-    <nav class="foot-links" aria-label="Mapa del sitio"><a href="/ingredientes/">Ingredientes</a><a href="/marca-propia/">Marca propia</a><a href="/desarrollo/">Desarrollo</a><a href="/maquiladores/">Maquiladores</a><a href="/politica-de-datos/">Política de datos</a><a href="/en/manufacturers/" hreflang="en" lang="en">English</a></nav>
+    <nav class="foot-links" aria-label="Mapa del sitio"><a href="/ingredientes/">Ingredientes</a><a href="/marca-propia/">Marca propia</a><a href="/desarrollo/">Desarrollo</a><a href="/maquiladores/">Maquiladores</a><a href="/brief/">Brief de proyecto</a><a href="/politica-de-datos/">Política de datos</a><a href="/en/manufacturers/" hreflang="en" lang="en">English</a></nav>
     <p class="legal"><b style="color:#15784A">Innovación que alimenta.</b><br>Grupo Umbral S.A.S. · NIT 902.114.681-8 · Medellín, Colombia<br><a href="tel:+573006133231">+57 300 613 3231</a> · <a href="mailto:ventas@grupoumbral.co">ventas@grupoumbral.co</a></p>
   </div>
 </footer>
