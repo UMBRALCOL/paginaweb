@@ -282,10 +282,10 @@ JS = r"""<script>
 </script>"""
 
 def page(key, title, desc, body):
-    canon = "https://grupoumbral.co" + R(key)
-    alt_es = "https://grupoumbral.co" + ROUTE["es"][key]; alt_en = "https://grupoumbral.co" + ROUTE["en"][key]
+    canon = "https://www.grupoumbral.co" + R(key)
+    alt_es = "https://www.grupoumbral.co" + ROUTE["es"][key]; alt_en = "https://www.grupoumbral.co" + ROUTE["en"][key]
     og = "og-umbral.png" if L=="es" else "og-umbral-en.png"
-    ld = {"@context":"https://schema.org","@type":"Organization","name":"Umbral","legalName":"Grupo Umbral S.A.S.","url":"https://grupoumbral.co/",
+    ld = {"@context":"https://schema.org","@type":"Organization","name":"Umbral","legalName":"Grupo Umbral S.A.S.","url":"https://www.grupoumbral.co/",
           "email":"ventas@grupoumbral.co","telephone":"+57 300 613 3231","slogan":T("Innovación que alimenta","Innovation that nourishes"),
           "address":{"@type":"PostalAddress","addressLocality":"Envigado","addressRegion":"Antioquia","addressCountry":"CO"}}
     js = (JS.replace("__CHK__", T("fabrica","products"))
@@ -304,8 +304,8 @@ def page(key, title, desc, body):
 <link rel="canonical" href="{canon}"><link rel="alternate" hreflang="es" href="{aes}"><link rel="alternate" hreflang="en" href="{aen}"><link rel="alternate" hreflang="x-default" href="{aes}">
 <meta property="og:type" content="website"><meta property="og:locale" content="{loc}"><meta property="og:site_name" content="Umbral">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{canon}">
-<meta property="og:image" content="https://grupoumbral.co/{og}"><meta property="og:image:secure_url" content="https://grupoumbral.co/{og}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Umbral · {fr}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://grupoumbral.co/{og}">
+<meta property="og:image" content="https://www.grupoumbral.co/{og}"><meta property="og:image:secure_url" content="https://www.grupoumbral.co/{og}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Umbral · {fr}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.grupoumbral.co/{og}">
 {fav}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1019,9 +1019,9 @@ if __name__ == "__main__":
             open(path,"w").write(BUILD[k]())
     # sitemap + robots + redirects (enlaces viejos con #)
     urls = [ROUTE[l][k] for l in ("es","en") for k in PAGES]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>https://grupoumbral.co{}</loc></url>".format(u) for u in urls) + "</urlset>\n"
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>https://www.grupoumbral.co{}</loc></url>".format(u) for u in urls) + "</urlset>\n"
     open(os.path.join(OUT,"sitemap.xml"),"w").write(sm)
-    open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\nAllow: /\nSitemap: https://grupoumbral.co/sitemap.xml\n")
+    open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\nAllow: /\nSitemap: https://www.grupoumbral.co/sitemap.xml\n")
     for f in ("og-umbral.png","og-umbral-en.png"):
         shutil.copy(os.path.join(HERE,"img",f), os.path.join(OUT,f))
     print("ok", OUT)
